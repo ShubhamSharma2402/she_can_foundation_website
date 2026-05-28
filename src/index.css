@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 transition-colors duration-300 overflow-x-hidden;
+  }
+
+  body.dark {
+    @apply bg-brand-darkBg text-slate-200;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/75 backdrop-blur-md border border-white/20 shadow-xl shadow-slate-100/50;
+  }
+
+  .dark .glass-card {
+    @apply bg-brand-darkBg-card/75 backdrop-blur-md border border-brand-darkBg-border/50 shadow-none;
+  }
+
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-lg border-b border-slate-100 shadow-sm;
+  }
+
+  .dark .glass-nav {
+    @apply bg-brand-darkBg/80 backdrop-blur-lg border-b border-brand-darkBg-border/40 shadow-none;
+  }
+
+  .btn-gradient {
+    @apply relative overflow-hidden bg-gradient-to-r from-brand-primary to-brand-rose text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand-rose/25 active:scale-95;
+  }
+  
+  .btn-gradient-coral {
+    @apply relative overflow-hidden bg-gradient-to-r from-brand-rose to-brand-coral text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand-coral/25 active:scale-95;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7D2FE;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1E293B;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #818CF8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3730A3;
+}
+
+/* Custom glowing blobs styling */
+.mesh-blob {
+  filter: blur(80px);
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.dark .mesh-blob {
+  mix-blend-mode: screen;
+  opacity: 0.25;
+}
+
+/* Dynamic styling for background */
+#root {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-inline: none;
+  min-height: auto;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Swiper or horizontal scroll adjustments */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
